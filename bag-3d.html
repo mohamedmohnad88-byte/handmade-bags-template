@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Crochet bag 3D (relief)</title>
+<style>html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 40%,#2a2433,#0d0b12);overflow:hidden;font:13px system-ui;color:#cfc7dd}
+#n{position:fixed;bottom:10px;left:0;right:0;text-align:center;opacity:.7}</style>
+<script src=https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js></script><script src=https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js></script><script src=https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js></script>
+<div id=n>Drag to rotate. Relief model made from one photo (back is a mirror, not real).</div>
+<script>
+const q=new URLSearchParams(location.search),ang=+(q.get('a')||0);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight);document.body.prepend(r.domElement);
+r.outputEncoding=THREE.sRGBEncoding;
+const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,50);c.position.set(0,0,3.4);
+s.add(new THREE.HemisphereLight(0xffffff,0x554466,1.1));
+const d=new THREE.DirectionalLight(0xfff0dd,1.2);d.position.set(2,3,4);s.add(d);
+const o=new THREE.OrbitControls(c,r.domElement);o.enableDamping=true;o.enablePan=false;o.minAzimuthAngle=-.75;o.maxAzimuthAngle=.75;o.minPolarAngle=1.2;o.maxPolarAngle=1.9;o.minDistance=2;o.maxDistance=6;
+let g;new THREE.GLTFLoader().load('https://dwgbmavxbeazhleixsuy.supabase.co/storage/v1/object/public/product-images/2-bag_relief.glb',x=>{g=x.scene;g.rotation.y=ang*Math.PI/180;s.add(g);window.READY=1});
+(function t(){requestAnimationFrame(t);if(g&&!q.get('a')&&!o.dragging)g.rotation.y=Math.sin(Date.now()/1500)*.6;o.update();r.render(s,c)})();
+onresize=()=>{r.setSize(innerWidth,innerHeight);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()};
+</script>
